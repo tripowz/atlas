@@ -1,0 +1,142 @@
+{
+  "places": [
+    {
+      "key": "atlas",
+      "ru_name": "Отель Atlas Margilan",
+      "uz_name": "Atlas mehmonxonasi",
+      "type": "hotel",
+      "ru_desc": "Старт и финиш маршрута.",
+      "uz_desc": "Marshrutning boshlanishi va yakuni.",
+      "query": "Atlas Hotel Margilan",
+      "images": [
+        "https://en.ferganatourism.uz/thumb/2/vyOQhz394Lj8Nx9V9_73_A/1200r1000/d/177371197.jpg"
+      ]
+    },
+    {
+      "key": "park",
+      "ru_name": "Маргилон Истирохат боғи (Городской парк)",
+      "uz_name": "Margʻilon Istirohat bogʻi (Shahar bogʻi)",
+      "type": "park",
+      "ru_desc": "Зелёная дорожка рядом с отелем для короткой прогулки.",
+      "uz_desc": "Mehmonxonaga yaqin sayr uchun qulay bogʻ.",
+      "query": "Margilon Istirokhat Bogi",
+      "images": [
+        "https://upload.wikimedia.org/wikipedia/commons/7/75/Margilan_marketplace.jpg"
+      ]
+    },
+    {
+      "key": "dehqon",
+      "ru_name": "Деҳқон бозори (Центральный рынок)",
+      "uz_name": "Dehqon bozori (Markaziy bozor)",
+      "type": "market",
+      "ru_desc": "Лучше идти утром: лепёшки, специи, сухофрукты.",
+      "uz_desc": "Ertalab yaxshiroq: non, ziravorlar, quruq mevalar.",
+      "query": "Marg'ilon shahar Dehqon bozori",
+      "images": [
+        "https://upload.wikimedia.org/wikipedia/commons/0/0a/095_Marg%27ilon_Dehqon_Bozori%2C_mercat_agr%C3%ADcola_de_Marguilan%2C_pans.jpg"
+      ]
+    },
+    {
+      "key": "oram",
+      "ru_name": "O'ram choyxona",
+      "uz_name": "O'ram choyxona",
+      "type": "food",
+      "ru_desc": "Чай, самса, шурпа — по-домашнему.",
+      "uz_desc": "Choy, somsa, shoʻrva — uy taʼmi.",
+      "query": "O'ram choyxona Marg'ilon",
+      "images": [
+        "https://upload.wikimedia.org/wikipedia/commons/b/bc/Uzbek_tea.jpg"
+      ],
+      "yandex_gallery": "https://yandex.com/maps/org/uram/69253540039/"
+    },
+    {
+      "key": "xonaqoh",
+      "ru_name": "Мечеть Хонақоҳ (Xonaqoh jome masjidi)",
+      "uz_name": "Xonaqoh jome masjidi",
+      "type": "culture",
+      "ru_desc": "Соборная мечеть Маргилана.",
+      "uz_desc": "Margʻilonning bosh jome masjidi.",
+      "query": "Xonaqoh jome masjidi Marg'ilon",
+      "images": [
+        "https://upload.wikimedia.org/wikipedia/commons/9/95/Khonakhan_Mosque%2C_Margilan_%28496138%29.jpg"
+      ]
+    },
+    {
+      "key": "said",
+      "ru_name": "Медресе Саид Ахмад Хужа",
+      "uz_name": "Said Ahmad-Xo'ja madrasasi",
+      "type": "culture",
+      "ru_desc": "Историческое медресе. Координаты исправлены.",
+      "uz_desc": "Tarixiy madrasa. Koordinatalar toʻgʻrilangan.",
+      "coords": [
+        40.47197,
+        71.724948
+      ],
+      "images": [
+        "https://upload.wikimedia.org/wikipedia/commons/7/71/Burkhaneddin_Margilani_Kuchasi_Street%2C_Margilan_%28496141%29.jpg"
+      ]
+    },
+    {
+      "key": "pir",
+      "ru_name": "Комплекс Пир Сиддиқ (Каптарлик)",
+      "uz_name": "Pir Siddiq majmuasi (Kaptarlik)",
+      "type": "culture",
+      "ru_desc": "Святыня XVIII века. Тихий двор, голубятня.",
+      "uz_desc": "XVIII asr ziyoratgohi. Sokin hovli, kaptarlar.",
+      "query": "Pir Siddiq Margilan",
+      "images": [
+        "https://upload.wikimedia.org/wikipedia/commons/9/9c/%D0%9A%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%9F%D0%B8%D1%80-%D0%A1%D0%B8%D0%B4%D0%B4%D0%B8%D0%BA_4.jpg"
+      ]
+    },
+    {
+      "key": "hunarmand",
+      "ru_name": "Hunarmandlar Markazi (Центр ремёсел)",
+      "uz_name": "Hunarmandlar markazi",
+      "type": "crafts",
+      "ru_desc": "Шёлк, атлас, адрас — мастерские и лавки.",
+      "uz_desc": "Ipak, atlas, adras — ustaxonalar va doʻkonlar.",
+      "query": "Hunarmandlar Markazi Margilan",
+      "images": [
+        "https://upload.wikimedia.org/wikipedia/commons/4/4e/Margilan_silk_production1.JPG"
+      ]
+    },
+    {
+      "key": "arab",
+      "ru_name": "Arab shashlik",
+      "uz_name": "Arab shashlik",
+      "type": "food",
+      "ru_desc": "Культовый шашлык по‑местному.",
+      "uz_desc": "Mahalliy mashhur kabob.",
+      "query": "Arab shashlik Margilan",
+      "images": [
+        "https://upload.wikimedia.org/wikipedia/commons/1/1d/Shashlik.jpg"
+      ]
+    },
+    {
+      "key": "anor",
+      "ru_name": "ANOR Family Cafe",
+      "uz_name": "ANOR Family Cafe",
+      "type": "coffee",
+      "ru_desc": "Уютное кафе для финала дня.",
+      "uz_desc": "Kunni yakunlash uchun yoqimli kafe.",
+      "query": "ANOR Family Cafe Margilan",
+      "images": [
+        "https://upload.wikimedia.org/wikipedia/commons/8/8c/Plov_in_Uzbekistan.jpg"
+      ],
+      "yandex_gallery": "https://yandex.com/maps/org/76668234364/"
+    },
+    {
+      "key": "ansor",
+      "ru_name": "Ansor Mall (ТЦ)",
+      "uz_name": "Ansor Mall (Savdo markazi)",
+      "type": "mall",
+      "ru_desc": "Современный ТЦ в центре.",
+      "uz_desc": "Markazdagi zamonaviy savdo markazi.",
+      "query": "Ansor Mall Margilan",
+      "images": [
+        "https://upload.wikimedia.org/wikipedia/commons/9/95/Khonakhan_Mosque%2C_Margilan_%28496138%29.jpg"
+      ],
+      "yandex_gallery": "https://yandex.com/maps/org/ansor/34601684510/gallery/"
+    }
+  ]
+}

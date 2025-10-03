@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Маргилан — маршрут</title>
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <div>
+      <h1 class="i18n" data-ru="Маршрут по Маргилану" data-uz="Margʻilon marshruti">Маршрут по Маргилану</h1>
+      <div class="muted i18n" data-ru="Старт у Atlas → парк → все точки по кругу и обратно" data-uz="Start Atlas → bogʻ → barcha nuqtalar boʻylab halqa va orqaga">Старт у Atlas → парк → все точки по кругу и обратно</div>
+    </div>
+    <div class="lang">
+      <a href="#" data-lang="ru" class="active">RU</a>
+      <a href="#" data-lang="uz">UZ</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero card">
+    <img class="qr" id="qr" alt="QR">
+    <div>
+      <p class="i18n" data-ru="Сканируй QR или жми на кнопку — откроется полный маршрут в Google." data-uz="QRni skaner qiling yoki tugmani bosing — Google’da toʻliq yoʻl ochiladi.">Сканируй QR или жми на кнопку — откроется полный маршрут в Google.</p>
+      <p><a class="btn primary" id="openRoute" href="#" target="_blank">Google Maps</a></p>
+    </div>
+  </section>
+
+  <section class="grid" id="cards"></section>
+</main>
+
+<footer class="wrap muted small">
+  <p class="i18n" data-ru="Фото — открытые источники (Wikimedia Commons и пр.). Можно заменить на свои кадры." data-uz="Foto — ochiq manbalar (Wikimedia Commons va boshqalar). Oʻzingiznikiga almashtirish mumkin.">Фото — открытые источники (Wikimedia Commons и пр.). Можно заменить на свои кадры.</p>
+</footer>
+
+<script>
+let LANG='ru';
+const $ = (s, el=document)=>el.querySelector(s); const $$=(s, el=document)=>Array.from(el.querySelectorAll(s));
+function setLang(lang){ LANG=lang; $$(".i18n").forEach(e=>e.textContent=e.dataset[lang]); $$(".lang a").forEach(a=>a.classList.toggle('active', a.dataset.lang===lang)); document.documentElement.lang=lang; }
+$$(".lang a").forEach(a=>a.addEventListener('click', e=>{e.preventDefault(); setLang(a.dataset.lang);}));
+
+fetch("/data/places.json").then(r=>r.json()).then(d=>{
+  const data = d.places;
+  const start = data.find(p=>p.key==='atlas');
+  const waypoints = data.filter(p=>p.key!=='atlas').map(p=> Array.isArray(p.coords)? `${p.coords[0]},${p.coords[1]}` : (p.query||p.ru_name)).join('|');
+  const routeUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(start.query||start.ru_name)}&destination=${encodeURIComponent(start.query||start.ru_name)}&travelmode=walking&waypoints=${encodeURIComponent(waypoints)}`;
+  $("#openRoute").href = routeUrl;
+  $("#qr").src = `/api/qrcode?text=${encodeURIComponent(routeUrl)}`;
+
+  const wrap = $("#cards");
+  data.forEach(p=>{
+    const q = Array.isArray(p.coords)? `${p.coords[0]},${p.coords[1]}` : (p.query||p.ru_name);
+    const g = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+    const y = `https://yandex.uz/maps/?text=${encodeURIComponent(q)}`;
+    const d2 = `https://2gis.com/search/${encodeURIComponent(q)}`;
+    const uzName = p.uz_name || p.ru_name;
+    const el = document.createElement('article');
+    el.className='card';
+    el.innerHTML = `
+      <img class="cover" src="/api/img?src=${encodeURIComponent(p.images[0])}" alt="">
+      <div class="pad">
+        <h3 class="i18n" data-ru="${p.ru_name}" data-uz="${uzName}">${p.ru_name}</h3>
+        <p class="muted i18n" data-ru="${p.ru_desc}" data-uz="${p.uz_desc}">${p.ru_desc}</p>
+        <div class="btnrow">
+          <a class="btn" href="${g}" target="_blank">Google</a>
+          <a class="btn" href="${y}" target="_blank">Yandex</a>
+          <a class="btn" href="${d2}" target="_blank">2GIS</a>
+          ${p.yandex_gallery ? `<a class="btn ghost" href="${p.yandex_gallery}" target="_blank">Фото Yandex</a>` : ''}
+        </div>
+      </div>`;
+    wrap.appendChild(el);
+  });
+  setLang('ru');
+});
+</script>
+</body>
+</html>

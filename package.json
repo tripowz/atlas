@@ -1,0 +1,10 @@
+{
+  "name": "margilan-route-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "qrcode": "^1.5.3"
+  },
+  "devDependencies": {},
+  "scripts": {}
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Локация — Маргилан</title>
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <div><h1><a class="link" href="/">Маргилан</a></h1><div class="muted">Детали локации</div></div>
+    <div class="lang"><a href="#" data-lang="ru" class="active">RU</a><a href="#" data-lang="uz">UZ</a></div>
+  </div>
+</header>
+<main class="wrap"><article class="card" id="card"></article></main>
+<footer class="wrap muted small"><p>Фото — открытые источники (Wikimedia Commons и пр.).</p></footer>
+<script>
+const $_ = s=>document.querySelector(s);
+let LANG='ru'; document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault(); LANG=a.dataset.lang; document.documentElement.lang=LANG; document.querySelectorAll('.i18n').forEach(el=>el.textContent=el.dataset[LANG]); document.querySelectorAll('.lang a').forEach(b=>b.classList.toggle('active', b.dataset.lang===LANG)); }));
+const params = new URLSearchParams(location.search);
+fetch('/data/places.json').then(r=>r.json()).then(d=>{
+  const list=d.places; const key=params.get('key')||'atlas'; const p=list.find(x=>x.key===key)||list[0];
+  const q = Array.isArray(p.coords)? `${p.coords[0]},${p.coords[1]}` : (p.query||p.ru_name);
+  const g = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+  const y = `https://yandex.uz/maps/?text=${encodeURIComponent(q)}`;
+  const d2= `https://2gis.com/search/${encodeURIComponent(q)}`;
+  $_('#card').innerHTML = `<img class="cover" src="/api/img?src=${encodeURIComponent(p.images[0])}" alt=""><div class="pad">
+    <h2 class="i18n" data-ru="${p.ru_name}" data-uz="${p.uz_name}">${p.ru_name}</h2>
+    <p class="muted i18n" data-ru="${p.ru_desc}" data-uz="${p.uz_desc}">${p.ru_desc}</p>
+    <div class="btnrow"><a class="btn primary" href="${g}" target="_blank">Google</a><a class="btn" href="${y}" target="_blank">Yandex</a><a class="btn" href="${d2}" target="_blank">2GIS</a>${p.yandex_gallery?`<a class="btn ghost" href="${p.yandex_gallery}" target="_blank">Фото Yandex</a>`:''}</div>
+  </div>`;
+});
+</script>
+</body>
+</html>
